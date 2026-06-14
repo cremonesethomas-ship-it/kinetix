@@ -133,9 +133,85 @@ export default function Landing() {
           scrollTrigger: { trigger: line, start: "top 90%" },
         });
       });
+
+      // rv-split: per-letter reveal with stagger
+      gsap.utils.toArray(".rv-split").forEach((root) => {
+        const chars = root.querySelectorAll(".rv-char");
+        if (!chars.length) return;
+        gsap.to(chars, {
+          y: "0%",
+          rotate: 0,
+          opacity: 1,
+          duration: 0.9,
+          ease: "power3.out",
+          stagger: { each: 0.025, from: "start" },
+          scrollTrigger: { trigger: root, start: "top 88%" },
+        });
+      });
     });
 
     return () => ctx.revert();
+  }, []);
+
+  // Magnetic effect for primary CTAs
+  useEffect(() => {
+    const targets = document.querySelectorAll("[data-magnetic]");
+    const handlers = [];
+    targets.forEach((el) => {
+      const onMove = (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        gsap.to(el, {
+          x: x * 0.25,
+          y: y * 0.25,
+          duration: 0.4,
+          ease: "power3.out",
+        });
+      };
+      const onLeave = () => {
+        gsap.to(el, { x: 0, y: 0, duration: 0.6, ease: "elastic.out(1, 0.4)" });
+      };
+      el.addEventListener("mousemove", onMove);
+      el.addEventListener("mouseleave", onLeave);
+      handlers.push([el, onMove, onLeave]);
+    });
+    return () => {
+      handlers.forEach(([el, m, l]) => {
+        el.removeEventListener("mousemove", m);
+        el.removeEventListener("mouseleave", l);
+      });
+    };
+  }, []);
+
+  // 3D tilt for reel tiles
+  useEffect(() => {
+    const tiles = document.querySelectorAll(".reel-item");
+    const cleanups = [];
+    tiles.forEach((tile) => {
+      const tilt = tile.querySelector(".reel-tilt") || tile;
+      const onMove = (e) => {
+        const rect = tile.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        gsap.to(tilt, {
+          rotateY: x * 8,
+          rotateX: -y * 6,
+          duration: 0.45,
+          ease: "power3.out",
+        });
+      };
+      const onLeave = () => {
+        gsap.to(tilt, { rotateY: 0, rotateX: 0, duration: 0.8, ease: "power3.out" });
+      };
+      tile.addEventListener("mousemove", onMove);
+      tile.addEventListener("mouseleave", onLeave);
+      cleanups.push(() => {
+        tile.removeEventListener("mousemove", onMove);
+        tile.removeEventListener("mouseleave", onLeave);
+      });
+    });
+    return () => cleanups.forEach((c) => c());
   }, []);
 
   return (

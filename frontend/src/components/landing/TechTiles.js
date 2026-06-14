@@ -2,8 +2,10 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SectionVideoBg from "@/components/landing/SectionVideoBg";
+import SplitText from "@/components/landing/SplitText";
+import { VIDEOS } from "@/constants/media";
 
-const VIDEO_BG = "https://customer-assets.emergentagent.com/job_dc604480-8030-48ac-9d5b-e24027a9c853/artifacts/hex4.mp4";
+const VIDEO_BG = VIDEOS.tech;
 
 const ROW_1 = [
   { t: "Three.js", hi: true }, { t: "GSAP 3" }, { t: "WebGL 2" },
@@ -57,7 +59,7 @@ export default function TechTiles() {
       <SectionVideoBg src={VIDEO_BG} triggerRef={sectionRef} tint="teal" />
       <div className="tech-intro">
         <div className="eyebrow fade-in">Stack tecnico</div>
-        <h2 className="fade-up">Il nostro <span className="gr">arsenale.</span></h2>
+        <h2 className="fade-up"><SplitText>Il nostro </SplitText><SplitText className="gr">arsenale.</SplitText></h2>
       </div>
       <div className="tiles-stack">
         <div className="tiles-row" ref={r1}>

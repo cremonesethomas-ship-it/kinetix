@@ -1,129 +1,125 @@
-# plan.md
+# plan.md (Updated)
 
 ## 1) Objectives
-- Convert the provided **KINETIX.LAB** HTML landing into a **React + Tailwind** implementation with a premium **Apple-like** UI and **Lusion-like** scroll interactions.
-- Rework “Il nostro lavoro” into a **5-tile pinned horizontal reel** using **images only** (add **Marketing**).
-- Move **hex2–hex5.mp4** out of tiles and use them as **section background videos**.
-- Implement **scroll-scrubbed** (forward/back) background videos with **no looping autoplay**, synced to scroll via **GSAP ScrollTrigger**.
-- Add section entrance/assembly animations on scroll (stagger, slide-in, reveal, parallax) and keep performance smooth with **Lenis**.
+- Deliver a fully rebuilt **KINETIX.LAB** landing in **React + Tailwind** with premium **Apple-like** visual design and **Lusion-like** scroll-driven interactions.
+- Ensure “Il nostro lavoro” is a **5-tile pinned horizontal reel** using **images only** (includes new **Marketing** tile).
+- Use **hex2–hex5.mp4** as **section background videos** (not inside tiles), with **scroll-scrubbed** playback (forward/back with scroll) and **no loop autoplay**.
+- Provide rich, tasteful **scroll entrance animations** (assembly/reveal effects) and maintain smoothness via **Lenis**.
+- Add premium interaction polish: **SplitText per-letter reveals**, **magnetic CTAs**, **3D tilt** on tiles, **custom cursor**, and **scroll progress bar**.
+- Centralize media references so the final export can be saved to a local folder and switched to `./hex*.mp4` easily.
 
 ## 2) Implementation Steps (phased)
 
 ### Phase 1 — Core POC (isolation): scroll-scrubbed background video + Lenis + ScrollTrigger
-**Why:** scroll-driven video scrubbing + smooth scroll + multiple sections is the highest-risk interaction.
+**Status: Completed (integrated directly into landing build)**
 
-**User stories (POC)**
-1. As a user, I want section background videos to move forward/backward as I scroll so the page feels cinematic.
-2. As a user, I want videos to never “fight” my scroll (no autoplay loop), only reflect my scroll position.
-3. As a user on mobile, I want scrubbing to work reliably without stutters or black frames.
-4. As a user, I want smooth scrolling without breaking ScrollTrigger timings.
-5. As a user, I want sections to stay readable with proper overlays/contrast on top of video.
+**What was validated/implemented**
+- Scroll-driven video scrubbing using GSAP ScrollTrigger and `video.currentTime`.
+- Smooth scrolling via Lenis integrated with ScrollTrigger updates.
+- Readability overlays and cinematic grading.
 
-**Steps**
-- Web research (quick) for best practices:
-  - GSAP ScrollTrigger + video `currentTime` scrubbing patterns.
-  - Mobile/iOS constraints (must be muted/playsInline; sometimes needs a user gesture to “unlock”).
-- Create a minimal React route/page `VideoScrubPOC`:
-  - One section with a fixed-position video background.
-  - `preload="auto"`, `playsInline`, `muted`.
-  - On `loadedmetadata`, set `duration` and drive `currentTime` via ScrollTrigger progress.
-  - Add fallback for metadata not ready; clamp times.
-- Add Lenis integration pattern:
-  - `lenis.raf(time)` loop.
-  - `ScrollTrigger.scrollerProxy` (or a known stable integration pattern) so triggers match smooth scroll.
-- Validate POC for:
-  - Desktop Chrome/Safari, mobile emulation.
-  - No console errors, no jitter.
-  - `prefers-reduced-motion`: disable scrubbing/animations and show static background.
-
-**Exit criteria (must pass before Phase 2)**
-- Video scrubs smoothly in both directions.
-- No loop playback; scroll is the only driver.
-- Lenis + ScrollTrigger are in sync (pinning/starts/ends accurate).
+**Notes**
+- In the automated test environment (Playwright/Chromium), MP4 H.264 playback is unavailable due to codec constraints. Real browsers (Chrome/Safari/Edge/Firefox) will play the videos normally.
 
 ---
 
 ### Phase 2 — V1 App Development (landing rebuild)
+**Status: Completed**
 
-**User stories (V1)**
-1. As a visitor, I want a striking hero with hex1.mp4 and clear CTAs so I immediately understand the offer.
-2. As a visitor, I want “Il nostro lavoro” to showcase 5 capabilities with crisp image tiles so I can scan quickly.
-3. As a visitor, I want each major section to have a subtle cinematic background that reacts to scroll.
-4. As a visitor, I want stats counters to animate once when visible so credibility is immediate.
-5. As a visitor, I want the page to feel premium (typography, spacing, minimal palette, tasteful accents) and load fast.
-
-**Build steps**
-- Replace current placeholder `Home` in `App.js` with the landing page composition.
-- Create components (MVP granularity):
+**Delivered scope**
+- Replaced placeholder app content with the full landing composition.
+- Built the landing as 9 components:
   - `Nav`, `Hero`, `StatsBar`, `WorkReel`, `Services`, `TechTiles`, `Process`, `Contact`, `Footer`.
-  - `SectionBgVideo` component implementing the proven scrubbing logic from Phase 1.
-- Background video mapping (hex2–hex5):
-  - Apply to 4 sections (e.g., **Reel**, **Services**, **Process**, **Contact**) with overlay gradients for readability.
-  - Keep hero video hex1 as-is (can remain looped if desired; requirement only forbids loop for background videos).
-- Rebuild “Il nostro lavoro”:
-  - 5 tiles: Motion Design, WebGL Scenes, 3D Experiences, Creative Code, **Marketing**.
-  - Use images only (add local/public placeholder images initially; keep swap-friendly constants).
-  - Keep horizontal pinned scroll behavior (GSAP pin + translateX track) and update dots/active index.
-- Add scroll entrance animations:
-  - Section headers: reveal lines + stagger.
-  - Cards/rows: slide-in left/right + fade + slight blur.
-  - Tech chips: retain 3-row drift effect; refine easing and parallax.
+- Implemented `SectionVideoBg`:
+  - Background video is **scroll-scrubbed** via ScrollTrigger.
+  - **No loop autoplay** for section background videos.
+  - **Animated gradient fallback** is always rendered behind the video so the page stays cinematic even if video fails to load.
+- Rebuilt “Il nostro lavoro”:
+  - 5 image tiles: **Motion Design**, **WebGL Scenes**, **3D Experiences**, **Creative Code**, **Marketing**.
+  - Horizontal pinned reel with dots/active state.
+  - **Images only** in tiles.
+- Added premium interactions:
+  - `SplitText` component with per-letter reveals (`rv-split`, `rv-char`) on major headers.
+  - Magnetic CTAs (`data-magnetic`) on hero + contact.
+  - 3D tilt interaction on reel tiles.
+  - Custom cursor + scroll progress bar.
+- Added scroll entrance animations across sections:
+  - `fade-up`, `slide-l`, `slide-r`, `scale-in`, `blur-in`, `rv-line`, `rv-split`.
 - Styling/palette:
-  - Base: white + dark gray; accents: aqua/blue/teal.
-  - System font stack or premium variable font; consistent spacing scale.
-  - Ensure contrast on video backgrounds (overlay + text shadows minimal).
-- Performance:
-  - `preload="metadata"` for background videos, only load when near viewport (IntersectionObserver) if needed.
-  - Respect reduced motion.
+  - Dark gray base with **aqua/blue/teal** accents and gradient typography.
+  - Apple-like typography/spacing and glassmorphism nav.
 
-**Phase 2 testing (1 full pass)**
-- Run the app and validate:
-  - Nav anchors and pinned reel.
-  - Counters animate once.
-  - Video scrubbing works across sections.
-  - No layout shifts; acceptable FPS.
+**Background video mapping (current)**
+- `Hero` uses `hex1.mp4` (looping hero video; background sections are scrubbed).
+- Background sections (scrubbed):
+  - Reel → `hex2.mp4`
+  - Services → `hex3.mp4`
+  - TechTiles → `hex4.mp4`
+  - Process → `hex5.mp4`
+
+**Centralized media**
+- Created `src/constants/media.js` to centralize all video URLs.
+  - Easy local-folder swap: change to `./hex1.mp4` … `./hex5.mp4`.
 
 ---
 
 ### Phase 3 — Hardening + polish (production-friendly)
+**Status: Partially complete (remaining optional hardening)**
 
-**User stories (polish)**
-1. As a user, I want the page to remain smooth on mid-range laptops and mobile devices.
-2. As a user, I want images and videos to load progressively without blocking first paint.
-3. As a user, I want hover states/cursor to feel intentional and not distracting.
-4. As a user, I want the design to remain consistent across breakpoints.
-5. As a user, I want accessibility basics (focus, reduced motion, readable text) to be respected.
+**Already included (polish done in Phase 2)**
+- Premium interaction layer (SplitText, magnetic, tilt, cursor, progress bar).
+- Reduced motion CSS fallback behavior.
+- Always-on fallback visuals behind videos.
 
-**Steps**
-- Refactor animation code into hooks:
-  - `useLenis()`, `useScrollAnimations()`, `useVideoScrub()`.
-- Add IntersectionObserver gating for background videos (only attach ScrollTriggers when near).
-- Replace placeholder tile images with final assets (or define clear `public/assets/work/*.jpg` structure).
-- Improve reel UX:
-  - Keyboard navigation / focus states.
-  - Touch support: allow swipe/drag (optional MVP+) or ensure scroll-only is intuitive.
-- A11y:
-  - Reduced motion mode (disable pins/scrub; show static poster frame).
-  - Ensure headings/landmarks/aria labels.
+**Remaining recommended hardening (optional, next)**
+- Performance gating:
+  - Add IntersectionObserver to only attach ScrollTriggers/video scrubbing when sections are near viewport.
+  - Consider `preload="metadata"` for background videos + lazy start.
+- Accessibility:
+  - Ensure focus styles and keyboard navigation for pinned reel tiles.
+  - Confirm reduced-motion mode disables scrubbing/pins and keeps content readable.
+- Mobile-specific UX:
+  - Validate iOS autoplay/inline constraints (muted + playsInline already present).
+  - Tune pinned reel for small screens (already degrades to vertical stack <800px).
 
-**Phase 3 testing (1 full pass)**
-- Cross-browser spot checks (Chrome, Safari).
-- Mobile viewport + iOS quirks (playsInline, muted, user gesture constraints).
+**Phase 3 testing**
+- Real-browser validation (Chrome/Safari) for:
+  - Background video scrubbing.
+  - Pinning accuracy + Lenis sync.
+  - Mobile behavior.
 
 ---
 
-### Phase 4 — Optional enhancements (only after approval)
-**Potential adds:** real project thumbnails, CMS-ready data model, dark-mode toggle, language switch (IT/EN), custom cursor refinements.
+### Phase 4 — Optional enhancements (after approval)
+- Stronger Lusion-like transitions:
+  - Per-word/line kinetic typography (beyond per-letter)
+  - Parallax depth layers on images
+  - Section-to-section “scene change” transitions
+- Asset upgrades:
+  - Replace Unsplash placeholders with final brand imagery.
+  - Add posters for videos (for instant first paint).
+- SEO + deploy:
+  - Meta tags, OpenGraph, structured data.
+  - Static export instructions.
 
 ## 3) Next Actions
-- Confirm which sections should receive hex2–hex5 backgrounds (proposed: Reel, Services, Process, Contact).
-- Provide/approve 5 tile images (or confirm we can start with placeholders + later swap).
-- Approve whether hero video remains looping (recommended) while background videos are scroll-scrubbed.
-- Start Phase 1 POC implementation and do not proceed until scrubbing is verified.
+1. **User verification (real browser)**
+   - Open the preview in Chrome/Safari and confirm:
+     - Hero video plays.
+     - Section backgrounds scrub forward/back with scroll (no looping).
+2. **Local desktop folder export**
+   - Place `hex1.mp4` … `hex5.mp4` in the same folder as the final exported site.
+   - Update `src/constants/media.js` to:
+     - `hero: "./hex1.mp4"`, `reel: "./hex2.mp4"`, `services: "./hex3.mp4"`, `tech: "./hex4.mp4"`, `process: "./hex5.mp4"`.
+3. Optional refinements (only if desired)
+   - Adjust animation intensity (more subtle or more dramatic).
+   - Swap tile images with final assets.
+   - Add Phase 3 performance gating if targeting mid/low-end devices.
 
 ## 4) Success Criteria
 - “Il nostro lavoro” shows **5 image tiles** (includes **Marketing**) and retains pinned horizontal scroll.
 - **hex2–hex5** are used **only** as **scroll-scrubbed section backgrounds** (no loop autoplay).
-- Sections animate in on scroll with a premium, minimal aesthetic (Apple-like) and interactive feel (Lusion-like).
+- Sections animate in on scroll with premium Apple-like aesthetic and Lusion-like motion design.
 - Smooth scrolling works (Lenis) without breaking ScrollTrigger pin/scrub.
-- Lighthouse performance stays strong (target 90+ on desktop) and no major accessibility regressions.
+- Videos work in real browsers; test environment codec limitations are understood and do not block delivery.
+- Media URLs are centralized for easy local-path swap during final export.

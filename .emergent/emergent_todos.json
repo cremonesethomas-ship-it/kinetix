@@ -1,42 +1,34 @@
 [
   {
-    "content": "Phase 2: Install gsap + lenis dependencies",
+    "content": "Phase 2: All landing components built (Hero, Stats, WorkReel x5 tiles incl. Marketing, Services, TechTiles, Process, Contact, Footer)",
     "status": "completed"
   },
   {
-    "content": "Phase 2: Create useLenis + useVideoScrub hooks",
+    "content": "Phase 2: Scroll-scrubbed background videos wired to hex2-hex5",
     "status": "completed"
   },
   {
-    "content": "Phase 2: Create Nav, Hero, StatsBar components",
+    "content": "Phase 2: Lusion-style entrance animations (SplitText per-letter, fade-up, slide-l/r, scale-in)",
     "status": "completed"
   },
   {
-    "content": "Phase 2: Create WorkReel with 5 image tiles incl. Marketing",
+    "content": "Phase 2: Apple-style design with white/dark gray + aqua/blue/teal accents",
     "status": "completed"
   },
   {
-    "content": "Phase 2: Create Services, TechTiles, Process, Contact, Footer components",
+    "content": "Phase 2: WorkReel tiles use IMAGES only (Marketing added as 5th tile)",
     "status": "completed"
   },
   {
-    "content": "Phase 2: Implement scroll-scrubbed background videos (hex2-5)",
+    "content": "Phase 2: Premium interactions (magnetic CTAs, 3D tilt on tiles, custom cursor, progress bar)",
     "status": "completed"
   },
   {
-    "content": "Phase 2: Apply scroll entrance animations (Lusion-style)",
+    "content": "Phase 2: Animated gradient fallback always behind videos for cinematic feel",
     "status": "completed"
   },
   {
-    "content": "Phase 2: Apply Apple-style design with white/dark gray + aqua/blue accents",
+    "content": "Phase 2: Centralized media constants for easy local-folder swap",
     "status": "completed"
-  },
-  {
-    "content": "Phase 2: Animated gradient fallback when videos unavailable (videos return 403)",
-    "status": "completed"
-  },
-  {
-    "content": "BLOCKER: Ask user to re-upload hex1-hex5.mp4 (currently 403 on customer-assets)",
-    "status": "in_progress"
   }
 ]

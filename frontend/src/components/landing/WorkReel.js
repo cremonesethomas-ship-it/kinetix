@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SectionVideoBg from "@/components/landing/SectionVideoBg";
+import SplitText from "@/components/landing/SplitText";
+import { VIDEOS } from "@/constants/media";
 
-const VIDEO_BG = "https://customer-assets.emergentagent.com/job_dc604480-8030-48ac-9d5b-e24027a9c853/artifacts/hex2.mp4";
+const VIDEO_BG = VIDEOS.reel;
 
 const TILES = [
   {
@@ -17,8 +19,8 @@ const TILES = [
     n: "002",
     name: "WebGL Scenes",
     cat: "Realtime 3D",
-    // blue 3d render abstract
-    img: "https://images.unsplash.com/photo-1635776062764-e025521e3df3?w=1600&q=80&auto=format&fit=crop",
+    // 3D neon abstract / cyberpunk render
+    img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1600&q=80&auto=format&fit=crop",
   },
   {
     n: "003",
@@ -103,19 +105,21 @@ export default function WorkReel() {
         <div className="reel-hd fade-up">
           <div className="eyebrow">Il nostro lavoro</div>
           <h2>
-            Motion<br />
-            <span className="gr">in azione.</span>
+            <SplitText>Motion</SplitText><br />
+            <SplitText className="gr">in azione.</SplitText>
           </h2>
         </div>
 
         <div className="reel-track" ref={trackRef}>
           {TILES.map((t, i) => (
             <div className="reel-item" key={t.n}>
-              <img src={t.img} alt={t.name} loading="lazy" />
-              <div className="reel-label">
-                <div className="reel-n">{t.n}</div>
-                <div className="reel-name">{t.name}</div>
-                <div className="reel-cat">{t.cat}</div>
+              <div className="reel-tilt">
+                <img src={t.img} alt={t.name} loading="lazy" />
+                <div className="reel-label">
+                  <div className="reel-n">{t.n}</div>
+                  <div className="reel-name">{t.name}</div>
+                  <div className="reel-cat">{t.cat}</div>
+                </div>
               </div>
             </div>
           ))}

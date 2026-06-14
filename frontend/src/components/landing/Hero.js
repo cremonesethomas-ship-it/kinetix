@@ -1,13 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
-
-const HERO_VIDEO = "https://customer-assets.emergentagent.com/job_dc604480-8030-48ac-9d5b-e24027a9c853/artifacts/hex1.mp4";
+import { VIDEOS } from "@/constants/media";
 
 export default function Hero() {
   const heroRef = useRef(null);
   const subRef = useRef(null);
   const ctaRef = useRef(null);
-  const [videoFailed, setVideoFailed] = useState(false);
 
   useEffect(() => {
     let tl;
@@ -29,20 +27,17 @@ export default function Hero() {
 
   return (
     <section id="hero" ref={heroRef}>
-      {!videoFailed ? (
-        <video
-          src={HERO_VIDEO}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-          onError={() => setVideoFailed(true)}
-        />
-      ) : (
-        <div className="hero-fallback" aria-hidden="true" />
-      )}
+      <div className="hero-fallback" aria-hidden="true" />
+      <video
+        className="hero-video"
+        src={VIDEOS.hero}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+      />
       <div className="hero-ov" />
       <div className="hero-content">
         <div className="hero-badge">
@@ -58,8 +53,8 @@ export default function Hero() {
           Motion design che cattura — e converte.
         </p>
         <div className="hero-ctas" ref={ctaRef}>
-          <a className="btn-p" href="#contact" data-testid="hero-cta-primary">Inizia un progetto</a>
-          <a className="btn-g" href="#services" data-testid="hero-cta-secondary">Scopri i servizi</a>
+          <a className="btn-p" href="#contact" data-testid="hero-cta-primary" data-magnetic>Inizia un progetto</a>
+          <a className="btn-g" href="#services" data-testid="hero-cta-secondary" data-magnetic>Scopri i servizi</a>
         </div>
       </div>
       <div className="scroll-hint" aria-hidden="true">

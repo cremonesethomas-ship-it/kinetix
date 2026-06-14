@@ -1,7 +1,9 @@
 import { useRef } from "react";
 import SectionVideoBg from "@/components/landing/SectionVideoBg";
+import SplitText from "@/components/landing/SplitText";
+import { VIDEOS } from "@/constants/media";
 
-const VIDEO_BG = "https://customer-assets.emergentagent.com/job_dc604480-8030-48ac-9d5b-e24027a9c853/artifacts/hex3.mp4";
+const VIDEO_BG = VIDEOS.services;
 
 const SERVICES = [
   {
@@ -55,8 +57,8 @@ export default function Services() {
       <div className="wrap">
         <div className="eyebrow fade-in">Servizi</div>
         <h2 className="section-h2 fade-up">
-          Quello che<br />
-          <span className="gr">costruiamo.</span>
+          <SplitText>Quello che</SplitText><br />
+          <SplitText className="gr">costruiamo.</SplitText>
           <small>Dalla concept art al go-live — tutto in casa nostra.</small>
         </h2>
         <div className="srv-grid">

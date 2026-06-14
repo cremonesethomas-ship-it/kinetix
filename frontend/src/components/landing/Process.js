@@ -1,7 +1,9 @@
 import { useRef } from "react";
 import SectionVideoBg from "@/components/landing/SectionVideoBg";
+import SplitText from "@/components/landing/SplitText";
+import { VIDEOS } from "@/constants/media";
 
-const VIDEO_BG = "https://customer-assets.emergentagent.com/job_dc604480-8030-48ac-9d5b-e24027a9c853/artifacts/hex5.mp4";
+const VIDEO_BG = VIDEOS.process;
 
 const STEPS = [
   {
@@ -39,8 +41,8 @@ export default function Process() {
       <div className="wrap">
         <div className="eyebrow fade-in">Processo</div>
         <h2 className="section-h2 fade-up">
-          Semplice,<br />
-          <span className="gr">veloce, efficace.</span>
+          <SplitText>Semplice,</SplitText><br />
+          <SplitText className="gr">veloce, efficace.</SplitText>
         </h2>
         <div className="proc-list">
           {STEPS.map((s, i) => (
