@@ -1,0 +1,42 @@
+[
+  {
+    "content": "Phase 2: Install gsap + lenis dependencies",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Create useLenis + useVideoScrub hooks",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Create Nav, Hero, StatsBar components",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Create WorkReel with 5 image tiles incl. Marketing",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Create Services, TechTiles, Process, Contact, Footer components",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Implement scroll-scrubbed background videos (hex2-5)",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Apply scroll entrance animations (Lusion-style)",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Apply Apple-style design with white/dark gray + aqua/blue accents",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Animated gradient fallback when videos unavailable (videos return 403)",
+    "status": "completed"
+  },
+  {
+    "content": "BLOCKER: Ask user to re-upload hex1-hex5.mp4 (currently 403 on customer-assets)",
+    "status": "in_progress"
+  }
+]
